@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>FinalsOS — منصة إدارة المذاكرة</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--surface2:#f8f9fd;--ink:#182238;--muted:#778198;--line:#e7eaf2;--brand:#615cf0;--brand2:#8a84ff;--good:#159b72;--warn:#df8c2b;--bad:#d65353;--shadow:0 12px 32px rgba(25,35,75,.07)}
+[data-theme=dark]{--bg:#101522;--surface:#192234;--surface2:#202b40;--ink:#eef2ff;--muted:#a4aec3;--line:#303c52;--brand:#918bff;--brand2:#aaa5ff;--good:#4ac59a;--warn:#f2b35e;--bad:#ff7777;--shadow:0 12px 32px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--surface);border-left:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.logo{font-size:21px;font-weight:900;padding:0 10px}.logo b{color:var(--brand)}.logo small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.nav{display:grid;gap:6px}.nav button{background:transparent;color:var(--muted);padding:11px 13px;border-radius:11px;text-align:right;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand);font-weight:700}
+.side-bottom{margin-top:auto}.mini-profile{background:var(--surface2);border-radius:14px;padding:13px;font-size:12px;color:var(--muted)}
+.main{min-width:0}.topbar{height:70px;padding:0 30px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.topbar .date{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:10px}.btn.primary{background:var(--brand);color:white;border-color:var(--brand)}.btn.soft{background:color-mix(in srgb,var(--brand) 10%,var(--surface));color:var(--brand);border-color:transparent}
+.content{max-width:1450px;margin:auto;padding:26px 30px 50px}.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(115deg,#24264f,#5955c9 65%,#7771ef);border-radius:22px;padding:25px 28px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.welcome h1{font-size:clamp(23px,3vw,32px);margin:0 0 5px}.welcome p{margin:0;color:#e2e2ff;font-size:13px}.countbox{background:#ffffff1c;border:1px solid #ffffff35;border-radius:16px;padding:12px 22px;text-align:center;min-width:130px}.countbox strong{font-size:30px;display:block}.countbox small{color:#e4e4ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:17px}.stat,.panel,.subject-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:16px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:3px}.stat em{font-style:normal;color:var(--good);font-size:11px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.panel{padding:19px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.subject-card{padding:14px;box-shadow:none}.subject-head{display:flex;justify-content:space-between;gap:8px}.subject-card h3{font-size:14px;margin:0}.code{font-size:10px;color:var(--muted);direction:ltr;display:inline-block}.date{font-size:11px;color:var(--muted);white-space:nowrap}.subject-meta{display:flex;justify-content:space-between;margin:9px 0 7px}
+.pill{font-size:10px;border-radius:99px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--brand);padding:4px 8px}
+.list{display:grid;gap:8px}.rowitem{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px}.rowitem input[type=checkbox]{accent-color:var(--good);width:17px;height:17px}.rowmain{flex:1;min-width:0}.rowtitle{font-size:13px;overflow-wrap:anywhere}.rowmeta{font-size:10px;color:var(--muted)}.completed .rowtitle{text-decoration:line-through;color:var(--muted)}
+.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}.field:focus{border-color:var(--brand)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.wide{grid-column:1/-1}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.danger{color:var(--bad)}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:12px}
+.examline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.examline:last-child{border:0}.examline b{font-size:12px}.examline small{display:block;color:var(--muted);font-size:10px}.tag{font-size:10px;color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));padding:5px 8px;border-radius:8px;white-space:nowrap}
+.tip{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,var(--surface));color:var(--muted);font-size:12px;margin-top:12px}
+.timer{text-align:center;padding:12px}.timer-display{font-size:clamp(46px,8vw,76px);font-weight:800;letter-spacing:2px;direction:ltr}.timer-modes{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.timer-modes button{background:var(--surface2);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px}.timer-modes button.active{background:var(--brand);color:white}.timer-actions{display:flex;justify-content:center;gap:8px}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+
+.daycell{
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  min-height:100px;
+  padding:9px;
+  font-size:13px;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.daycell b{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.daycell small{
+  display:block;
+  color:var(--brand);
+  font-size:11px;
+  margin-top:5px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.calendar-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+.calendar-toolbar h2{
+  margin:0;
+  text-align:center;
+}
+
+.calendar-weekdays{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:8px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.calendar-weekdays span{
+  padding:10px 2px;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  .calendar-grid,
+  .calendar-weekdays{
+    gap:3px;
+  }
+
+  .daycell{
+    min-height:70px;
+    padding:5px;
+    font-size:10px;
+  }
+
+  .calendar-weekdays span{
+    font-size:10px;
+  }
+}
+.note{min-height:160px;resize:vertical}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:11px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:600}
+.mobile-menu{display:none}
+.toast{position:fixed;bottom:20px;left:20px;background:#222943;color:white;padding:11px 16px;border-radius:11px;opacity:0;transform:translateY(10px);transition:.2s;z-index:20;font-size:12px}.toast.show{opacity:1;transform:none}
+@media(max-width:1000px){.app{grid-template-columns:210px 1fr}.content{padding:20px}.layout{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;z-index:15;right:-260px;width:245px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{right:0}.mobile-menu{display:inline-flex}.topbar{padding:0 14px;height:62px}.content{padding:16px 12px 35px}.stats{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:1fr}.welcome{padding:20px}.topbar .date{display:none}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.daycell{min-height:70px;padding:4px;font-size:9px}}
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface2);
+  border-radius: 14px;
+  margin-top: 12px;
+}
+
+.ai-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #d1d5db;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: aiSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.ai-loading p {
+  margin: 6px 0 0;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+@keyframes aiSpin {
+  to { transform: rotate(360deg); }
+}
+</style>
+<script type="module">
+  import * as webllm from "https://esm.run/@mlc-ai/web-llm";
+  import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+
+  window.webllm = webllm;
+  window.pdfjsLib = pdfjsLib;
+</script>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="logo">Finals<b>OS</b><small>منصة إدارة المذاكرة والفاينل</small></div>
+ <nav class="nav">
+  <button class="active" data-page="home">🏠 الرئيسية</button>
+  <button data-page="tasks">☑️ المهام والمذاكرة</button>
+  <button data-page="roadmap">🧭 Roadmap المواد</button>
+  <button data-page="calendar">🗓️ التقويم الدراسي</button>
+  <button data-page="focus">⏱️ جلسة التركيز</button>
+  <button data-page="grades">📊 الدرجات والنتائج</button>
+  <button data-page="assistant">🤖 مساعد الدراسة</button>
+  <button data-page="notes">📝 ملاحظاتي</button>
+  <button data-page="subjects">📚 إدارة المواد والامتحانات</button>
+  <button data-page="settings">⚙️ الإعدادات والنسخ الاحتياطي</button>
+ </nav>
+ <div class="side-bottom mini-profile">
+  🎓 خطتك في مكان واحد
+  <br>
+  <span id="sideProgress">0% إنجاز المهام</span>
+</div>
+</aside>
+
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="iconbtn mobile-menu" id="menuBtn">☰</button><b id="pageTitle">الرئيسية</b></div><div class="date" id="today"></div><div class="top-actions"><button class="iconbtn" id="themeBtn" title="تغيير المظهر">🌙</button></div></header>
+ <div class="content">
+ <section class="page active" id="home">
+  <div class="welcome"><div><h1>خلّي مذاكرتك ماشية بخطة ✨</h1><p>تابع تقدمك، نظم وقتك، واستعد لكل امتحان خطوة بخطوة.</p></div><div class="countbox"><strong id="countdown">—</strong><small id="countLabel">على أول امتحان</small></div></div>
+  <div class="stats">
+   <div class="stat"><label>الامتحانات</label><strong>7</strong><em>كل مواعيدك في مكان واحد</em></div>
+   <div class="stat"><label>المهام المكتملة</label><strong id="doneStat">0</strong><em>إنجازك بيتحدث تلقائيًا</em></div>
+   <div class="stat"><label>المهام المتبقية</label><strong id="leftStat">0</strong><em>خطوة بخطوة</em></div>
+   <div class="stat"><label>نسبة الإنجاز</label><strong id="percentStat">0%</strong><em>من إجمالي مهامك</em></div>
+  </div>
+  <div class="layout">
+   <div class="panel"><div class="panelhead"><h2>📚 تقدم المواد</h2><span class="muted">حسب المهام اللي سجلتها</span></div><div class="subjects" id="homeSubjects"></div></div>
+   <div><div class="panel"><div class="panelhead"><h2>⏳ الامتحانات القادمة</h2><span class="muted">12:00–2:00 ظهرًا</span></div><div id="upcoming"></div></div>
+   <div class="panel" style="margin-top:14px"><div class="panelhead"><h2>🎯 هدف اليوم</h2></div><div class="muted">عدد ساعات المذاكرة المستهدف</div><input class="field" id="dailyGoal" type="number" min="1" max="16" value="5" style="max-width:110px;margin-top:8px"><div class="tip">ابدأ بالمادة الأقرب، وخصص وقتًا للفهم ثم حل الأسئلة ثم المراجعة.</div></div></div>
+  </div>
+ </section>
+ <section class="page" id="tasks">
+  <div class="panel"><div class="panelhead"><h2>☑️ إدارة مهام المذاكرة</h2><span class="muted">أضف كل محاضرة أو جزء مطلوب</span></div>
+   <form id="taskForm" class="formgrid"><input class="field wide" id="taskTitle" placeholder="اسم المهمة: مراجعة المحاضرة الأولى وحل أسئلتها" required maxlength="120"><select class="field" id="taskSubject"></select><input class="field" id="taskDate" type="date"><select class="field" id="taskPriority"><option value="عادي">أولوية عادية</option><option value="مهم">مهم</option><option value="عاجل">عاجل</option></select><button class="btn primary wide">+ إضافة المهمة</button></form>
+   <div class="btnrow" style="margin:15px 0"><button class="btn soft" data-filter="all">الكل</button><button class="btn" data-filter="open">المتبقي</button><button class="btn" data-filter="done">المكتمل</button></div><div class="list" id="taskList"></div>
+  </div>
+ </section>
+ <section class="page" id="roadmap">
+  <div class="panel"><div class="panelhead"><h2>🧭 خارطة طريق المادة</h2><span class="muted">وزّع الموضوعات على الأيام قبل الامتحان</span></div>
+   <div class="formgrid"><select class="field wide" id="roadSubject"></select><textarea class="field wide" id="roadTopics" rows="6" placeholder="اكتب كل محاضرة أو Topic في سطر منفصل"></textarea><button class="btn primary wide" id="makeRoad">إنشاء / تحديث الخطة</button></div><div class="tip">الخطة توزّع الموضوعات بالتتابع على الأيام المتاحة حتى اليوم السابق للامتحان. عدّلها حسب صعوبة كل موضوع.</div><div class="list" id="roadList" style="margin-top:14px"></div>
+  </div>
+ </section>
+ 
+<section class="page" id="calendar">
+  <div class="panel">
+    <div class="panelhead">
+      <div>
+        <h2>🗓️ التقويم الدراسي</h2>
+        <span class="muted">نظّم محاضراتك ومهامك وامتحاناتك</span>
+      </div>
+      <button class="btn" id="addCalendarEvent">＋ إضافة حدث</button>
+    </div>
+
+    <div class="calendar-toolbar">
+      <button class="iconbtn" id="prevMonth">❮</button>
+      <h2 id="calendarMonth"></h2>
+      <button class="iconbtn" id="nextMonth">❯</button>
+      <button class="btn" id="todayBtn">اليوم</button>
+    </div>
+
+    <div class="calendar-weekdays">
+      <span>الأحد</span><span>الإثنين</span>
+      <span>الثلاثاء</span><span>الأربعاء</span>
+      <span>الخميس</span><span>الجمعة</span>
+      <span>السبت</span>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panelhead">
+        <h3 id="selectedDateTitle">أحداث اليوم</h3>
+      </div>
+      <div id="calendarDayEvents">
+        <p class="muted">اختار يوم من التقويم لعرض أحداثه.</p>
+            </div>
+    </div>
+  </div>
+
+  <div class="panel" id="calendarEventForm" style="display:none;margin-top:16px">
+    <div class="panelhead">
+      <h3>➕ إضافة حدث جديد</h3>
+      <button class="iconbtn" id="closeCalendarForm">✕</button>
+    </div>
+
+    <div class="formgrid">
+      <input class="field wide" id="eventTitle" placeholder="اسم الحدث">
+
+      <select class="field" id="eventType">
+        <option value="lecture">📚 محاضرة</option>
+        <option value="exam">🎓 امتحان</option>
+        <option value="task">📝 مهمة</option>
+        <option value="other">📌 موعد آخر</option>
+      </select>
+
+      <input class="field" id="eventDate" type="date">
+      <input class="field" id="eventTime" type="time">
+
+      <textarea class="field wide" id="eventDescription"
+        placeholder="وصف الحدث (اختياري)"></textarea>
+
+      <button class="btn wide" id="saveCalendarEvent">
+        💾 حفظ الحدث
+      </button>
+    </div>
+  </div>
+
+</section>
+
+ <section class="page" id="focus">
+  <div class="panel"><div class="panelhead"><h2>⏱️ مؤقت التركيز</h2><span class="muted">جلسة مذاكرة بدون تشتيت</span></div><div class="timer"><div class="timer-modes"><button class="active" data-min="25">تركيز 25 دقيقة</button><button data-min="50">تركيز 50 دقيقة</button><button data-min="5">راحة 5 دقائق</button></div><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-actions"><button class="btn primary" id="timerStart">ابدأ</button><button class="btn" id="timerReset">إعادة</button></div><p class="muted" id="timerMsg">اختار مدة وابدأ أول جلسة.</p></div></div>
+ </section>
+ <section class="page" id="grades">
+  <div class="panel"><div class="panelhead"><h2>📊 متابعة الدرجات</h2><span class="muted">سجل درجات الكويزات والتقييمات لنفسك</span></div>
+   <form id="gradeForm" class="formgrid"><select class="field" id="gradeSubject"></select><input class="field" id="gradeName" placeholder="اسم التقييم / الكويز" required><input class="field" id="gradeScore" type="number" min="0" step="0.5" placeholder="درجتك" required><input class="field" id="gradeTotal" type="number" min="1" step="0.5" placeholder="الدرجة النهائية" required><button class="btn primary wide">إضافة الدرجة</button></form><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>المادة</th><th>التقييم</th><th>درجتك</th><th>النسبة</th><th></th></tr></thead><tbody id="gradeRows"></tbody></table></div>
+  </div>
+ </section>
+ <section class="page" id="assistant">
+  <div class="panel"><div class="panelhead"><h2>🤖 مساعد الدراسة بالذكاء الاصطناعي</h2><span class="pill">جاهز للنسخ إلى ChatGPT</span></div><p class="muted">ارفع ملف المحاضرة في محادثة ChatGPT، واختار المطلوب. التطبيق ينشئ لك Prompt مضبوط حسب المادة، لكنه لا يقرأ الملفات أو يشغّل نموذج AI داخليًا بدون ربط API.</p>
+   <div class="formgrid"><select class="field" id="aiSubject"></select><select class="field" id="aiAction"><option value="لخّص الملف تلخيصًا دراسيًا منظمًا مع شرح النقاط المهمة">تلخيص المحاضرة</option><option value="اشرح الملف صفحة بصفحة بالعربي مع الحفاظ على المصطلحات الإنجليزية والأمثلة">شرح صفحة بصفحة</option><option value="استخرج القوانين والتعريفات والملاحظات المهمة فقط مع شرح الرموز">استخراج القوانين والتعريفات</option><option value="أنشئ Roadmap للمنهج اعتمادًا على الملف وموعد الامتحان، ولا تفترض موضوعات غير موجودة">إنشاء Roadmap من الملف</option><option value="أنشئ امتحانًا تدريبيًا متدرج الصعوبة من محتوى الملف مع نموذج إجابة منفصل">امتحان تدريبي</option><option value="اشرح النقاط الصعبة في الملف بأمثلة محلولة ثم أعطني أسئلة للتدريب">فهم وحل أمثلة</option></div>
+   <button class="btn primary" id="makePrompt" style="margin-top:12px">إنشاء ونسخ الطلب</button><textarea class="field note" id="promptOutput" placeholder="الطلب الجاهز هيظهر هنا..." style="margin-top:12px"></textarea><div class="tip">بعد النسخ: افتح محادثة ChatGPT، ارفع الملف، والصق الطلب. اطلب الشرح على أجزاء لو الملف طويل.</div>
+
+   <div class="panel" style="margin-top:16px">
+    <div class="panelhead"><h2>💬 المحادثة مع مساعد FinalsOS</h2><span class="pill">AI داخلي عبر الخادم</span></div>
+    <div class="formgrid">
+     <input class="field wide" id="chatFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.csv,.xlsx,.xls">
+     <textarea class="field wide" id="chatQuestion" rows="3" placeholder="مثال: لخّص الملف، اشرحلي المحاضرة دي، اعمل Roadmap، أو اختبرني في أهم الأفكار..."></textarea>
+     
+<select class="field" id="aiProvider">
+<option value="internal">Llama 3.2 1B — مساعد داخلي</option>  <option value="gemini">Google Gemini</option>
+  <option value="chatgpt">ChatGPT</option>
+  <option value="claude">Claude</option>
+  <option value="copilot">Microsoft Copilot</option>
+  <option value="perplexity">Perplexity</option>
+  <option value="deepseek">DeepSeek</option>
+</select>
+    <button class="btn soft wide" id="loadLocalAI" type="button" hidden>
+  تحميل مساعد Llama المحلي
+</button>
+
+<div class="tip wide" id="localAIStatus" role="status">
+  المساعد المحلي لم يتم تحميله بعد. اضغط على زر التحميل لبدء التجهيز.
+</div>
+     <button class="btn primary wide" id="sendAI">إرسال للمساعد وتحليل الملف</button>
+    </div>
+    <div id="aiChat" class="list" style="margin-top:15px" aria-live="polite"><div class="empty">ارفع ملفًا واكتب سؤالك لبدء المحادثة.</div></div>
+<div class="tip">
+  المساعد المحلي يعمل على جهازك باستخدام Llama 3.2 1B.
+  أول استخدام يحتاج تنزيل ملفات النموذج وموافقتك.
+  لا يتم إرسال ملفاتك إلى خدمة AI خارجية عند استخدام المساعد المحلي.
+  قراءة ملفات PDF النصية متاحة حاليًا.
+</div>   
+
+  </div>
+ </section>
+ <section class="page" id="notes">
+  <div class="panel"><div class="panelhead"><h2>📝 دفتر الملاحظات</h2><span class="muted">ملاحظاتك محفوظة تلقائيًا على نفس الجهاز</span></div><select class="field" id="noteSubject" style="max-width:350px"></select><textarea class="field note" id="noteText" placeholder="اكتب ملخصك الشخصي، الأسئلة اللي محتاج تسأل فيها، أو أهم نقاط المحاضرة..." style="margin-top:12px"></textarea><div class="muted" id="noteStatus" style="margin-top:7px">الحفظ تلقائي.</div></div>
+ </section>
+ 
+
+<section class="page" id="subjects">
+  <div class="panel">
+    <div class="panelhead">
+      <h2>📚 إدارة المواد والامتحانات</h2>
+    </div>
+
+    <p class="muted">
+      أضف موادك ومواعيد امتحاناتك، وسيتم حفظها ضمن بيانات حسابك.
+    </p>
+
+    <div class="formgrid">
+      <input class="field" id="examName" placeholder="اسم المادة">
+      <input class="field" id="examCode" placeholder="كود المادة">
+      <input class="field wide" id="examDate" type="date">
+    </div>
+
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn primary" id="addExam" type="button">
+        ➕ إضافة مادة
+      </button>
+      <button class="btn soft" id="cancelExamEdit" type="button" style="display:none">
+        إلغاء التعديل
+      </button>
+    </div>
+
+    <div id="examList" style="margin-top:16px"></div>
+  </div>
+</section>
+
+
+<section class="page" id="settings">
+
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panelhead">
+      <h2>☁️ الحساب والمزامنة السحابية</h2>
+      <span class="pill">Supabase</span>
+    </div>
+
+    <p class="muted">اربط حسابك لمزامنة بياناتك بين أجهزتك.</p>
+
+    <div class="formgrid">
+      <input class="field wide" id="sbUrl" type="url" placeholder="رابط مشروع Supabase">
+      <input class="field wide" id="sbKey" type="password" placeholder="المفتاح العام Publishable / anon">
+      <input class="field" id="authEmail" type="email" placeholder="البريد الإلكتروني">
+      <input class="field" id="authPassword" type="password" placeholder="كلمة المرور">
+    </div>
+
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn primary" id="signUp" type="button">إنشاء حساب</button>
+      <button class="btn" id="signIn" type="button">تسجيل الدخول</button>
+      <button class="btn soft" id="cloudSync" type="button">مزامنة الآن</button>
+      <button class="btn danger" id="signOut" type="button">تسجيل الخروج</button>
+    </div>
+
+    <div class="tip" id="cloudStatus" style="margin-top:12px">
+      لم يتم ربط حساب سحابي بعد.
+    </div>
+
+    <p class="muted">استخدم المفتاح العام فقط، ولا تضع Service Role Key في الموقع.</p>
+  </div>
+
+
+
+  <!-- النسخ الاحتياطي -->
+  <div class="panel">
+    <div class="panelhead">
+      <h2>⚙️ الإعدادات والنسخ الاحتياطي</h2>
+    </div>
+
+    <p class="muted">
+      بياناتك محفوظة محليًا في المتصفح. اعمل نسخة احتياطية قبل تغيير الجهاز أو مسح بيانات المتصفح.
+    </p>
+
+    <div class="btnrow">
+      <button class="btn primary" id="exportData">⬇️ تصدير نسخة احتياطية</button>
+      <label class="btn" for="importFile">⬆️ استيراد نسخة</label>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="btn danger" id="clearData">حذف كل البيانات</button>
+    </div>
+
+    <div class="tip">
+      النسخة الاحتياطية تشمل المهام والـRoadmaps والدرجات والملاحظات والإعدادات والمواد.
+    </div>
+  </div>
+
+</section>
+
+ <footer class="muted" style="text-align:center;padding:22px">FinalsOS · خطتك الدراسية في مكان واحد</footer>
+ </div>
+</main></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DEFAULT_EXAMS=[
+{id:"calc",name:"Calculus III",code:"Mat2107",date:"2026-12-24"},
+{id:"linear",name:"Linear Algebra I",code:"Mat2109",date:"2026-12-31"},
+{id:"db",name:"Database System",code:"Com2103",date:"2027-01-04"},
+{id:"ds",name:"Data Structures",code:"Com2105",date:"2027-01-11"},
+{id:"stats",name:"Introduction to Statistics and Probability",code:"Fre2114",date:"2027-01-14"},
+{id:"analytic",name:"Analytic Geometry",code:"Mat2105",date:"2027-01-18"},
+{id:"social",name:"قضايا مجتمعية",code:"Uni2101",date:"2027-01-21"}];
+
+const KEY = "finalsOS_v3";
+
+
+const defaultData = () => ({
+  exams: DEFAULT_EXAMS.map(e => ({...e})),
+  tasks: [],
+  roads: {},
+  grades: [],
+  notes: {},
+  calendarEvents: [],
+  goal: 5,
+  theme: "light"
+});
+const storageKey = () =>
+  sbUser ? KEY + "_" + sbUser.id : KEY + "_guest";
+
+// نقل بيانات النسخة القديمة إلى وضع الزائر دون فقدانها
+if (!localStorage.getItem(KEY + "_guest") && localStorage.getItem(KEY)) {
+  localStorage.setItem(KEY + "_guest", localStorage.getItem(KEY));
+}
+
+let data = defaultData();
+
+try {
+  data = {
+    ...defaultData(),
+    ...JSON.parse(localStorage.getItem(KEY + "_guest") || "{}")
+  };
+} catch (e) {} 
+let exams = Array.isArray(data.exams)
+  ? data.exams
+  : DEFAULT_EXAMS.map(e => ({...e}));
+
+data.exams = exams;
+
+const $ = id => document.getElementById(id);
+function toast(message) {
+  const el = $("toast");
+
+  if (!el) return;
+
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(el.toastTimer);
+
+  el.toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3000);
+}
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const dObj = s => new Date(s + "T00:00:00");
+const fmt = s => dObj(s).toLocaleDateString("ar-EG", {
+  day: "numeric",
+  month: "short",
+  year: "numeric"
+});
+
+let sbClient = null;
+let sbUser = null;
+let cloudTimer = null;
+
+const save = () => {
+  localStorage.setItem(storageKey(), JSON.stringify(data));
+
+  if (sbClient && sbUser) {
+    clearTimeout(cloudTimer);
+
+    cloudTimer = setTimeout(async () => {
+      try {
+        const { error } = await sbClient
+          .from("user_data")
+          .upsert({
+            user_id: sbUser.id,
+            payload: data,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id" });
+
+        if (error) throw error;
+
+        $("cloudStatus").textContent = "تم حفظ التغييرات على السحابة ✓";
+      } catch (e) {
+        $("cloudStatus").textContent = "تعذر الحفظ السحابي: " + e.message;
+      }
+    }, 900);
+  }
+};
+
+
+function resetUserData() {
+  clearTimeout(cloudTimer);
+
+  const guestKey = KEY + "_guest";
+  const savedGuest = localStorage.getItem(guestKey);
+
+  data = savedGuest
+    ? { ...defaultData(), ...JSON.parse(savedGuest) }
+    : defaultData();
+
+  exams = Array.isArray(data.exams)
+    ? data.exams
+    : DEFAULT_EXAMS.map(e => ({ ...e }));
+
+  data.exams = exams;
+
+  document.documentElement.dataset.theme =
+    data.theme === "dark" ? "dark" : "";
+
+  $("themeBtn").textContent =
+    data.theme === "dark" ? "☀️" : "🌙";
+
+  localStorage.setItem(guestKey, JSON.stringify(data));
+
+  fillSelects();
+  render();
+  renderExamList();
+}
+
+function initSupabase() {
+  const url = localStorage.getItem("finalsos_sb_url") || "";
+  const key = localStorage.getItem("finalsos_sb_key") || "";
+
+  $("sbUrl").value = url;
+  $("sbKey").value = key;
+
+  if (!url || !key || !window.supabase) return;
+
+  try {
+    sbClient = window.supabase.createClient(url, key);
+
+    sbClient.auth.getSession().then(async ({ data: d, error }) => {
+      if (error) {
+        $("cloudStatus").textContent = error.message;
+        return;
+      }
+
+      if (d.session) {
+        sbUser = d.session.user;
+        $("cloudStatus").textContent = "تم تسجيل الدخول: " + sbUser.email;
+        await loadCloud();
+      }
+    });
+  } catch (e) {
+    $("cloudStatus").textContent = "إعدادات Supabase غير صحيحة.";
+  }
+}
+
+
+async function connectSupabase() {
+  const url = $("sbUrl").value.trim().replace(/\/+$/, "");
+  const key = $("sbKey").value.trim();
+
+  if (!url || !key) {
+    $("cloudStatus").textContent = "أدخل رابط المشروع والمفتاح العام.";
+    return false;
+  }
+
+  if (!url.startsWith("https://") ||
+      !key.startsWith("sb_publishable_")) {
+    $("cloudStatus").textContent =
+      "تأكد من رابط المشروع والمفتاح العام Publishable.";
+    return false;
+  }
+
+  if (!window.supabase) {
+    $("cloudStatus").textContent =
+      "مكتبة Supabase غير محملة.";
+    return false;
+  }
+
+  try {
+    localStorage.setItem("finalsos_sb_url", url);
+    localStorage.setItem("finalsos_sb_key", key);
+
+    sbClient = window.supabase.createClient(url, key);
+
+    return true;
+  } catch (error) {
+    $("cloudStatus").textContent =
+      "تعذر الاتصال: " + error.message;
+    return false;
+  }
+}
+
+
+
+async function loadCloud() {
+  if (!sbClient || !sbUser) return;
+
+  clearTimeout(cloudTimer);
+
+  const userKey = KEY + "_" + sbUser.id;
+
+  const { data: row, error } = await sbClient
+    .from("user_data")
+    .select("payload")
+    .eq("user_id", sbUser.id)
+    .maybeSingle();
+
+  if (error) {
+    $("cloudStatus").textContent =
+      "خطأ في قراءة السحابة: " + error.message;
+    return;
+  }
+
+  if (row && row.payload) {
+    data = {
+      ...defaultData(),
+      ...row.payload
+    };
+  } else {
+    try {
+      data = {
+        ...defaultData(),
+        ...JSON.parse(localStorage.getItem(userKey) || "{}")
+      };
+    } catch (e) {
+      data = defaultData();
+    }
+  }
+
+  if (!Array.isArray(data.exams)) {
+    data.exams = DEFAULT_EXAMS.map(e => ({ ...e }));
+  }
+
+  exams = data.exams;
+
+  localStorage.setItem(userKey, JSON.stringify(data));
+
+  if (!row || !row.payload) {
+    await syncCloud();
+  }
+
+  document.documentElement.dataset.theme =
+    data.theme === "dark" ? "dark" : "";
+
+  $("themeBtn").textContent =
+    data.theme === "dark" ? "☀️" : "🌙";
+
+  fillSelects();
+  render();
+
+  $("cloudStatus").textContent =
+    "تم تحميل بيانات حسابك ✓";
+}
+
+
+async function syncCloud() {
+  if (!sbClient || !sbUser) {
+    $("cloudStatus").textContent = "سجّل الدخول أولًا.";
+    return;
+  }
+
+  const { error } = await sbClient
+    .from("user_data")
+    .upsert({
+      user_id: sbUser.id,
+      payload: data,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+
+  $("cloudStatus").textContent = error
+    ? "فشلت المزامنة: " + error.message
+    : "تمت المزامنة بنجاح ✓";
+}
+
+$("signUp").onclick = async () => {
+  if (!await connectSupabase()) return;
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!email || !password) {
+    toast("أدخل البريد الإلكتروني وكلمة المرور");
+    return;
+  }
+
+  const { data: d, error } = await sbClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    $("cloudStatus").textContent = error.message;
+    return;
+  }
+
+  if (d.session && d.user) {
+    sbUser = d.user;
+    await loadCloud();
+  } else {
+    $("cloudStatus").textContent =
+      "تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب.";
+  }
+};
+
+
+$("signIn").onclick = async () => {
+  if (!await connectSupabase()) return;
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!email || !password) {
+    alert("أدخل البريد الإلكتروني وكلمة المرور");
+    return;
+  }
+
+  const { data: d, error } =
+    await sbClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+  if (error) {
+    $("cloudStatus").textContent = error.message;
+    return;
+  }
+
+  sbUser = d.user;
+
+  $("cloudStatus").textContent =
+    "تم تسجيل الدخول: " + sbUser.email;
+
+  await loadCloud();
+};
+
+
+$("cloudSync").onclick = syncCloud;
+
+
+$("signOut").onclick = async () => {
+  clearTimeout(cloudTimer);
+
+  // حفظ بيانات الحساب الحالي محليًا
+  if (sbUser) {
+    localStorage.setItem(
+      KEY + "_" + sbUser.id,
+      JSON.stringify(data)
+    );
+  }
+
+  // حفظ آخر تغييرات على السحابة قبل الخروج
+  if (sbClient && sbUser) {
+    const { error: syncError } = await sbClient
+      .from("user_data")
+      .upsert({
+        user_id: sbUser.id,
+        payload: data,
+        updated_at: new Date().toISOString()
+      });
+
+    if (syncError) {
+      $("cloudStatus").textContent =
+        "تعذر حفظ البيانات: " + syncError.message;
+      return;
+    }
+
+    const { error } = await sbClient.auth.signOut();
+
+    if (error) {
+      $("cloudStatus").textContent = error.message;
+      return;
+    }
+  }
+
+  sbUser = null;
+
+  resetUserData();
+
+  $("cloudStatus").textContent =
+    "تم تسجيل الخروج بنجاح.";
+};
+
+
+
+let editingExamId = null;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+function renderExamList() {
+  const list = $("examList");
+
+  if (!exams.length) {
+    list.innerHTML = '<div class="empty">لم تضف أي مواد حتى الآن.</div>';
+    return;
+  }
+
+  list.innerHTML = exams.map(ex => `
+    <div class="rowitem">
+      <div class="rowmain">
+        <div class="rowtitle">${esc(ex.name)}</div>
+        <div class="rowmeta">
+          ${esc(ex.code || "بدون كود")} · ${fmt(ex.date)}
+        </div>
+      </div>
+      <button class="btn soft" type="button" data-examedit="${ex.id}">تعديل</button>
+      <button class="iconbtn danger" type="button" data-examdelete="${ex.id}">×</button>
+    </div>
+  `).join("");
+}
+
+function resetExamForm() {
+  editingExamId = null;
+  $("examName").value = "";
+  $("examCode").value = "";
+  $("examDate").value = "";
+  $("addExam").textContent = "➕ إضافة مادة";
+  $("cancelExamEdit").style.display = "none";
+}
+
+$("addExam").onclick = () => {
+  const name = $("examName").value.trim();
+  const code = $("examCode").value.trim();
+  const date = $("examDate").value;
+
+  if (!name || !date) {
+    alert("اكتب اسم المادة وحدد موعد الامتحان");
+    return;
+  }
+
+  if (editingExamId) {
+    const exam = exams.find(e => e.id === editingExamId);
+    if (exam) {
+      exam.name = name;
+      exam.code = code;
+      exam.date = date;
+    }
+    alert("تم تعديل المادة بنجاح");
+  } else {
+    exams.push({
+      id: crypto.randomUUID?.() || String(Date.now()),
+      name,
+      code,
+      date
+    });
+    alert("تمت إضافة المادة بنجاح");
+  }
+
+  data.exams = exams;
+  exams.sort((a, b) => a.date.localeCompare(b.date));
+
+  resetExamForm();
+  save();
+  fillSelects();
+  render();
+  renderExamList();
+};
+
+$("cancelExamEdit").onclick = resetExamForm;
+
+$("examList").onclick = e => {
+  const editId = e.target.dataset.examedit;
+  const deleteId = e.target.dataset.examdelete;
+
+  if (editId) {
+    const exam = exams.find(x => x.id === editId);
+    if (!exam) return;
+
+    editingExamId = editId;
+    $("examName").value = exam.name;
+    $("examCode").value = exam.code || "";
+    $("examDate").value = exam.date;
+    $("addExam").textContent = "💾 حفظ التعديل";
+    $("cancelExamEdit").style.display = "inline-block";
+    return;
+  }
+
+  if (deleteId) {
+    const exam = exams.find(x => x.id === deleteId);
+    if (!exam) return;
+
+    if (!confirm(`هل أنت متأكد من حذف مادة ${exam.name}؟ سيتم حذف المهام والدرجات والملاحظات المرتبطة بها أيضًا.`)) return;
+
+    exams = exams.filter(x => x.id !== deleteId);
+    data.exams = exams;
+
+    data.tasks = data.tasks.filter(t => t.subject !== deleteId);
+    data.grades = data.grades.filter(g => g.subject !== deleteId);
+    delete data.roads[deleteId];
+    delete data.notes[deleteId];
+
+    resetExamForm();
+    save();
+    fillSelects();
+    render();
+    renderExamList();
+    alert("تم حذف المادة");
+  }
+};
+
+
+
+function fillSelects() {
+  const ids = [
+    "taskSubject",
+    "roadSubject",
+    "gradeSubject",
+    "aiSubject",
+    "noteSubject"
+  ];
+
+  ids.forEach(id => {
+    const select = $(id);
+
+    if (!select) return;
+
+    if (!exams.length) {
+      select.innerHTML =
+        '<option value="">أضف مادة أولاً</option>';
+      select.disabled = true;
+      return;
+    }
+
+    select.disabled = false;
+
+    select.innerHTML =
+      '<option value="">اختر المادة</option>' +
+      exams.map(e =>
+        `<option value="${esc(e.id)}">${esc(e.name)}</option>`
+      ).join("");
+  });
+}
+
+function examFor(id){return exams.find(e=>e.id===id)}
+
+function render() {
+  const upcoming = exams.filter(e => dObj(e.date) >= today);
+  const next = upcoming[0];
+  const done = data.tasks.filter(t => t.done).length;
+  const total = data.tasks.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+
+  $("today").textContent = today.toLocaleDateString("ar-EG", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  const daysLeft = next
+    ? Math.ceil((dObj(next.date) - today) / 86400000)
+    : null;
+
+  $("countdown").textContent = next
+    ? (daysLeft === 0 ? "اليوم" : daysLeft + " يوم")
+    : "انتهت";
+
+  $("countLabel").textContent = next
+    ? "على " + next.name
+    : "كل الامتحانات انتهت";
+
+  $("doneStat").textContent = done;
+  $("leftStat").textContent = total - done;
+  $("percentStat").textContent = pct + "%";
+  $("sideProgress").textContent = pct + "% إنجاز المهام";
+
+  $("dailyGoal").value = data.goal || 5;
+
+  $("homeSubjects").innerHTML = exams.length
+    ? exams.map(e => {
+        const ts = data.tasks.filter(t => t.subject === e.id);
+        const dn = ts.filter(t => t.done).length;
+        const pc = ts.length ? Math.round(dn / ts.length * 100) : 0;
+
+        return `
+          <div class="subject-card">
+            <div class="subject-head">
+              <div>
+                <h3>${esc(e.name)}</h3>
+                <span class="code">${esc(e.code)}</span>
+              </div>
+              <span class="date">${fmt(e.date)}</span>
+            </div>
+            <div class="subject-meta">
+              <span class="muted">${dn}/${ts.length} مهام</span>
+              <span class="pill">${pc}%</span>
+            </div>
+            <div class="progress">
+              <span style="width:${pc}%"></span>
+            </div>
+          </div>`;
+      }).join("")
+    : '<div class="empty">لم تضف أي مواد حتى الآن.</div>';
+
+  $("upcoming").innerHTML = upcoming.length
+    ? upcoming.slice(0, 5).map(e => {
+        const n = Math.ceil((dObj(e.date) - today) / 86400000);
+
+        return `
+          <div class="examline">
+            <div>
+              <b>${esc(e.name)}</b>
+              <small>${fmt(e.date)} · 12:00–2:00 ظهرًا</small>
+            </div>
+            <span class="tag">${n === 0 ? "اليوم" : "بعد " + n + " يوم"}</span>
+          </div>`;
+      }).join("")
+    : '<div class="empty">لا توجد امتحانات قادمة 🎉</div>';
+
+  renderTasks();
+  renderRoad();
+  renderCalendar();
+  renderGrades();
+}
+
+let filter="all";
+function renderTasks(){let arr=data.tasks.filter(t=>filter==="all"||(filter==="done"?t.done:!t.done));$("taskList").innerHTML=arr.length?arr.map(t=>{let e=examFor(t.subject);return `<div class="rowitem ${t.done?"completed":""}"><input type="checkbox" data-taskcheck="${t.id}" ${t.done?"checked":""}><div class="rowmain"><div class="rowtitle">${esc(t.title)}</div><div class="rowmeta">${e?.name||""} · ${t.date?fmt(t.date):"بدون تاريخ"} · أولوية ${t.priority}</div></div><button class="iconbtn danger" data-taskdel="${t.id}">×</button></div>`}).join(""):'<div class="empty">لا توجد مهام في هذا العرض.</div>'}
+$("taskForm").onsubmit=e=>{e.preventDefault();data.tasks.push({id:crypto.randomUUID?.()||String(Date.now()),title:$("taskTitle").value.trim(),subject:$("taskSubject").value,date:$("taskDate").value,priority:$("taskPriority").value,done:false});e.target.reset();save();render();toast("تمت إضافة المهمة")};
+$("taskList").addEventListener("change",e=>{let id=e.target.dataset.taskcheck;if(!id)return;let t=data.tasks.find(x=>x.id===id);if(t)t.done=e.target.checked;save();render()});
+$("taskList").addEventListener("click",e=>{let id=e.target.dataset.taskdel;if(!id)return;data.tasks=data.tasks.filter(t=>t.id!==id);save();render()});
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderTasks()});
+$("dailyGoal").onchange=e=>{data.goal=Math.max(1,Math.min(16,Number(e.target.value)||1));save()};
+
+function renderRoad() {
+  if (!exams.length) {
+    $("roadList").innerHTML =
+      '<div class="empty">أضف مادة أولاً لإنشاء خطة المذاكرة.</div>';
+    return;
+  }
+
+  const sid = $("roadSubject").value || exams[0].id;
+  const arr = data.roads[sid] || [];
+
+  $("roadList").innerHTML = arr.length
+    ? arr.map((x, i) => `
+        <div class="rowitem ${x.done ? "completed" : ""}">
+          <input
+            type="checkbox"
+            data-roadcheck="${i}"
+            ${x.done ? "checked" : ""}
+          >
+          <div class="rowmain">
+            <div class="rowtitle">${esc(x.title)}</div>
+            <div class="rowmeta">${fmt(x.date)}</div>
+          </div>
+        </div>
+      `).join("")
+    : '<div class="empty">اختار المادة واكتب الموضوعات لإنشاء Roadmap.</div>';
+}
+
+$("roadSubject").onchange=renderRoad;
+
+$("makeRoad").onclick = () => {
+  const sid = $("roadSubject").value;
+  const topics = $("roadTopics").value
+    .split(/\n+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  if (!exams.length) {
+    toast("أضف مادة أولاً");
+    return;
+  }
+
+  const ex = examFor(sid);
+
+  if (!ex) {
+    toast("اختار مادة صحيحة");
+    return;
+  }
+
+  if (!topics.length) {
+    toast("اكتب موضوعًا واحدًا على الأقل");
+    return;
+  }
+
+  const end = dObj(ex.date);
+  end.setDate(end.getDate() - 1);
+
+  const days = Math.max(
+    1,
+    Math.ceil((end - today) / 86400000) + 1
+  );
+
+  data.roads[sid] = topics.map((title, i) => {
+    const d = new Date(today);
+
+    d.setDate(
+      d.getDate() +
+      Math.min(days - 1, Math.floor(i * days / topics.length))
+    );
+
+    return {
+      title,
+      date: d.toISOString().slice(0, 10),
+      done: false
+    };
+  });
+
+  save();
+  renderRoad();
+  toast("تم إنشاء Roadmap");
+};
+
+$("roadList").onchange=e=>{let i=e.target.dataset.roadcheck;if(i===undefined)return;let a=data.roads[$("roadSubject").value];if(a?.[i])a[i].done=e.target.checked;save();renderRoad()};
+
+let calendarViewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+let selectedCalendarDate = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate()
+);
+
+function getCalendarDateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+
+function renderCalendar() {
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+
+  const firstDay = new Date(year, month, 1);
+  const startDay = firstDay.getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  $("calendarMonth").textContent =
+    calendarViewDate.toLocaleDateString("ar-EG", {
+      month: "long",
+      year: "numeric"
+    });
+
+  if (!Array.isArray(data.calendarEvents)) {
+    data.calendarEvents = [];
+  }
+
+  let cells = "";
+
+  for (let i = 0; i < startDay; i++) {
+    cells += `<div class="daycell" style="opacity:.3"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const key = getCalendarDateKey(date);
+
+    const exam = exams.find(x => x.date === key);
+    const tasks = data.tasks.filter(t => t.date === key);
+    const customEvents = data.calendarEvents.filter(e => e.date === key);
+
+    const isSelected =
+      getCalendarDateKey(selectedCalendarDate) === key;
+
+    const isToday =
+      getCalendarDateKey(today) === key;
+
+    cells += `
+      <div class="daycell"
+        data-date="${key}"
+        style="${isToday ? "background:#2563eb;color:#ffffff;border:2px solid #1d4ed8;box-shadow:0 0 0 2px #93c5fd;" : ""}${isSelected && !isToday ? "border:2px solid var(--brand);" : ""}">
+        ${exam ? `<small style="${isToday ? "color:#ffffff" : ""}">🎓 ${esc(exam.name)}</small>` : ""}
+
+        ${tasks.slice(0, 2).map(t =>
+          `<small>📝 ${esc(t.title)}</small>`
+        ).join("")}
+
+        ${customEvents.slice(0, 2).map(e =>
+          `<small style="${isToday ? "color:#ffffff;font-weight:bold" : "color:var(--brand)"}">
+        📌 ${esc(e.title)}
+          </small>`
+        ).join("")}
+      </div>
+    `;
+  }
+
+  $("calendarGrid").innerHTML = cells;
+
+  const selectedKey = getCalendarDateKey(selectedCalendarDate);
+
+  $("selectedDateTitle").textContent =
+    selectedCalendarDate.toLocaleDateString("ar-EG", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  const selectedExam = exams.filter(x => x.date === selectedKey);
+  const selectedTasks = data.tasks.filter(t => t.date === selectedKey);
+  const selectedEvents = data.calendarEvents.filter(
+    e => e.date === selectedKey
+  );
+
+  let events = "";
+
+  selectedExam.forEach(exam => {
+    events += `<p>🎓 ${esc(exam.name)}</p>`;
+  });
+
+  selectedTasks.forEach(task => {
+    events += `<p>📝 ${esc(task.title)}</p>`;
+  });
+
+  
+selectedEvents.forEach(event => {
+  const typeIcons = {
+    lecture: "📚",
+    exam: "🎓",
+    task: "📝",
+    other: "📌"
+  };
+
+  events += `
+    <div style="padding:10px;margin:8px 0;background:var(--surface2);border-radius:10px">
+      <b>${typeIcons[event.type] || "📌"} ${esc(event.title)}</b>
+
+      ${event.time ? `<p>🕒 ${esc(event.time)}</p>` : ""}
+      ${event.description ? `<p>${esc(event.description)}</p>` : ""}
+
+      
+<div style="display:flex;gap:8px;margin-top:8px">
+  <button class="btn editCalendarEvent"
+    data-id="${event.id}"
+    style="background:#2563eb">
+    ✏️ تعديل
+  </button>
+
+  <button class="btn deleteCalendarEvent"
+    data-id="${event.id}"
+    style="background:#dc2626">
+    🗑️ حذف
+  </button>
+</div>
+
+    </div>
+  `;
+});
+
+
+  $("calendarDayEvents").innerHTML =
+    events || `<p class="muted">لا توجد أحداث في هذا اليوم.</p>`;
+$("calendarDayEvents").querySelectorAll(".deleteCalendarEvent").forEach(button => {
+  button.onclick = () => {
+    const eventId = Number(button.dataset.id);
+    
+    editingCalendarEventId = eventId;
+
+    if (!confirm("هل أنت متأكد من حذف هذا الحدث؟")) {
+      return;
+    }
+
+    data.calendarEvents = data.calendarEvents.filter(
+      event => event.id !== eventId
+    );
+
+    save();
+    renderCalendar();
+    toast("تم حذف الحدث بنجاح ✓");
+  };
+  
+$("calendarDayEvents").querySelectorAll(".editCalendarEvent").forEach(button => {
+  button.onclick = () => {
+    const eventId = Number(button.dataset.id);
+
+    const event = data.calendarEvents.find(
+      item => item.id === eventId
+    );
+
+    if (!event) return;
+
+    $("eventTitle").value = event.title;
+    $("eventType").value = event.type;
+    $("eventDate").value = event.date;
+    $("eventTime").value = event.time || "";
+    $("eventDescription").value = event.description || "";
+
+    $("calendarEventForm").style.display = "block";
+
+    toast("عدّل بيانات الحدث ثم احفظ التغييرات");
+  };
+});
+
+});
+
+    
+}
+
+
+$("prevMonth").onclick = () => {
+  calendarViewDate.setMonth(calendarViewDate.getMonth() - 1);
+  renderCalendar();
+};
+
+$("nextMonth").onclick = () => {
+  calendarViewDate.setMonth(calendarViewDate.getMonth() + 1);
+  renderCalendar();
+};
+
+$("todayBtn").onclick = () => {
+  calendarViewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  selectedCalendarDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+
+  renderCalendar();
+};
+
+$("calendarGrid").addEventListener("click", e => {
+  const cell = e.target.closest("[data-date]");
+
+  if (!cell || !cell.dataset.date) return;
+
+  const [year, month, day] = cell.dataset.date.split("-").map(Number);
+
+  selectedCalendarDate = new Date(year, month - 1, day);
+
+  renderCalendar();
+});
+
+// فتح نموذج إضافة حدث
+$("addCalendarEvent").onclick = () => {
+  $("calendarEventForm").style.display = "block";
+  $("eventDate").value = getCalendarDateKey(selectedCalendarDate);
+};
+
+// إغلاق النموذج
+$("closeCalendarForm").onclick = () => {
+  $("calendarEventForm").style.display = "none";
+};
+
+// حفظ الحدث الجديد
+
+let editingCalendarEventId = null;
+
+$("saveCalendarEvent").onclick = () => {
+  const title = $("eventTitle").value.trim();
+  const type = $("eventType").value;
+  const date = $("eventDate").value;
+  const time = $("eventTime").value;
+  const description = $("eventDescription").value.trim();
+
+  if (!title || !date) {
+    toast("اكتب اسم الحدث وحدد تاريخه");
+    return;
+  }
+
+  if (!Array.isArray(data.calendarEvents)) {
+    data.calendarEvents = [];
+  }
+
+  if (editingCalendarEventId !== null) {
+    const event = data.calendarEvents.find(
+      e => e.id === editingCalendarEventId
+    );
+
+    if (event) {
+      event.title = title;
+      event.type = type;
+      event.date = date;
+      event.time = time;
+      event.description = description;
+    }
+
+    editingCalendarEventId = null;
+  } else {
+    data.calendarEvents.push({
+      id: Date.now(),
+      title,
+      type,
+      date,
+      time,
+      description
+    });
+  }
+
+  save();
+
+  const [year, month, day] = date.split("-").map(Number);
+  selectedCalendarDate = new Date(year, month - 1, day);
+  calendarViewDate = new Date(year, month - 1, 1);
+
+  renderCalendar();
+
+  $("calendarEventForm").style.display = "none";
+  $("eventTitle").value = "";
+  $("eventTime").value = "";
+  $("eventDescription").value = "";
+
+  toast("تم حفظ الحدث بنجاح ✓");
+};
+
+
+$("gradeForm").onsubmit=e=>{e.preventDefault();let s=Number($("gradeScore").value),t=Number($("gradeTotal").value);if(t<=0||s<0||s>t){toast("راجع الدرجة والدرجة النهائية");return}data.grades.push({id:String(Date.now()),subject:$("gradeSubject").value,name:$("gradeName").value,score:s,total:t});e.target.reset();save();renderGrades();toast("تم تسجيل الدرجة")};
+function renderGrades(){$("gradeRows").innerHTML=data.grades.length?data.grades.map(g=>`<tr><td>${examFor(g.subject)?.name||""}</td><td>${esc(g.name)}</td><td>${g.score} / ${g.total}</td><td>${Math.round(g.score/g.total*100)}%</td><td><button class="iconbtn danger" data-gradedel="${g.id}">×</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">لم تسجل درجات بعد.</td></tr>'}
+$("gradeRows").onclick=e=>{let id=e.target.dataset.gradedel;if(!id)return;data.grades=data.grades.filter(g=>g.id!==id);save();renderGrades()};
+
+
+
+
+async function openStudyAI() {
+  const ex = examFor($("aiSubject").value);
+  const action = $("aiAction").value;
+
+  if (!ex) {
+    toast("اختار المادة أولاً");
+    return;
+  }
+
+  const prompt = `
+أنت مساعد دراسي جامعي متخصص.
+
+المادة: ${ex.name}
+كود المادة: ${ex.code}
+موعد الامتحان: ${fmt(ex.date)}
+
+المطلوب:
+${action}
+
+اشرح بالعربية مع الحفاظ على المصطلحات الإنجليزية.
+استخدم عناوين ونقاط وأمثلة.
+اشرح بالتدريج ولا تتجاوز أي نقطة مهمة.
+اختم بأسئلة تدريبية وإجاباتها.
+`;
+
+  $("promptOutput").value = prompt;
+
+  const urls = {
+    gemini: "https://gemini.google.com/app",
+    chatgpt: "https://chatgpt.com/",
+    claude: "https://claude.ai/new",
+    copilot: "https://copilot.microsoft.com/",
+    perplexity: "https://www.perplexity.ai/",
+    deepseek: "https://chat.deepseek.com/"
+  };
+
+  const provider = $("aiProvider").value;
+  const url = urls[provider] || urls.gemini;
+
+
+const assistantWindow = window.open(url, "_blank");
+
+if (!assistantWindow) {
+  toast("Chrome منع فتح المساعد. اسمح بالنوافذ المنبثقة.");
+  return;
+}
+
+try {
+  await navigator.clipboard.writeText(prompt);
+  toast("تم نسخ الطلب وفتح المساعد. الصقه باستخدام Ctrl + V");
+} catch {
+  $("promptOutput").focus();
+  $("promptOutput").select();
+  toast("انسخ الطلب من مربع النص باستخدام Ctrl + C");
+}
+
+}
+
+$("makePrompt").onclick = openStudyAI;
+$("sendAI").onclick = () => {
+  const provider = $("aiProvider").value;
+
+  if (provider === "internal") {
+    sendToLocalAI();
+  } else {
+    openStudyAI();
+  }
+};
+
+let localAIEngine = null;
+let localAILoading = null;
+
+async function loadLocalAI(askConsent = true) {
+  const status = $("localAIStatus");
+  const button = $("loadLocalAI");
+
+  if (localAIEngine) {
+    status.textContent = "مساعد Llama جاهز للاستخدام ✓";
+    return;
+  }
+
+  if (localAILoading) {
+    return localAILoading;
+  }
+
+  const alreadyApproved =
+    localStorage.getItem("finalsos_llama_approved") === "yes";
+
+  // طلب الموافقة أول مرة فقط
+  if (askConsent && !alreadyApproved) {
+    const approved = confirm(
+      "🤖 تفعيل مساعد FinalsOS\n\n" +
+      "النموذج: Llama 3.2 1B\n" +
+      "سيحتاج تنزيل ملفات النموذج على جهازك، وقد يستهلك مساحة وذاكرة.\n\n" +
+      "هل تريد تحميل المساعد الآن؟"
+    );
+
+    if (!approved) {
+      status.textContent =
+        "لم يتم تحميل النموذج. يمكنك استخدام باقي الموقع بشكل طبيعي.";
+      return;
+    }
+
+    localStorage.setItem("finalsos_llama_approved", "yes");
+  }
+
+  // لا يتم التحميل تلقائيًا دون موافقة سابقة
+  if (!askConsent && !alreadyApproved) return;
+
+  localAILoading = (async () => {
+    button.disabled = true;
+    status.textContent = "جاري تجهيز مساعد Llama...";
+
+    try {
+      // انتظار تحميل مكتبة WebLLM
+      for (let i = 0; i < 150 && !window.webllm; i++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+
+      if (!window.webllm) {
+        throw new Error("مكتبة WebLLM لم يتم تحميلها");
+      }
+
+      const modelId = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+
+      localAIEngine = await window.webllm.CreateMLCEngine(
+        modelId,
+        {
+          initProgressCallback: (progress) => {
+            const percent = progress.progress != null
+              ? Math.round(progress.progress * 100)
+              : null;
+
+            status.textContent = percent !== null
+              ? `جاري تجهيز Llama... ${percent}%`
+              : progress.text || "جاري تجهيز النموذج...";
+          }
+        }
+      );
+
+      status.textContent = "مساعد Llama جاهز للاستخدام ✓";
+      button.textContent = "تم تجهيز المساعد";
+
+    } catch (error) {
+      console.error("WebLLM error:", error);
+
+      status.textContent =
+        "تعذر تجهيز Llama. تأكد من اتصال الإنترنت ودعم WebGPU.";
+
+    } finally {
+      button.disabled = false;
+      localAILoading = null;
+    }
+  })();
+
+  return localAILoading;
+}
+
+// زر التحميل اليدوي
+$("loadLocalAI").onclick = () => loadLocalAI(true);
+
+// تغيير المساعد المختار
+$("aiProvider").onchange = () => {
+  const isInternal = $("aiProvider").value === "internal";
+
+  $("loadLocalAI").hidden = !isInternal;
+
+  if (isInternal && !localAIEngine) {
+    loadLocalAI(true);
+  }
+};
+
+
+$("loadLocalAI").hidden = $("aiProvider").value !== "internal";
+
+
+// إعادة تجهيز النموذج تلقائيًا بعد تحديث الصفحة
+if (
+  $("aiProvider").value === "internal" &&
+  localStorage.getItem("finalsos_llama_approved") === "yes"
+) {
+  loadLocalAI(false);
+}
+
+
+
+async function extractPDFText(file) {
+  if (!window.pdfjsLib) {
+    throw new Error("مكتبة PDF لم يتم تحميلها");
+  }
+
+  const buffer = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({
+    data: buffer
+  }).promise;
+
+  let fullText = "";
+
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const content = await page.getTextContent();
+
+    const pageText = content.items
+      .map(item => item.str || "")
+      .join(" ");
+
+    fullText += `\n\n--- الصفحة ${pageNumber} ---\n${pageText}`;
+  }
+
+  return fullText;
+}
+
+
+
+async function sendToLocalAI() {
+  const question = $("chatQuestion").value.trim();
+  const chat = $("aiChat");
+  const file = $("chatFile").files[0];
+
+  if (!question && !file) {
+    toast("اكتب سؤالك أو ارفع ملفًا أولاً");
+    return;
+  }
+
+  if (!localAIEngine) {
+    toast("حمّل مساعد Llama الأول من زر التحميل");
+    return;
+  }
+
+  chat.innerHTML = `
+  <div class="ai-loading">
+    <div class="ai-spinner"></div>
+    <div>
+      <strong>FinalsOS AI بيجهّز إجابتك...</strong>
+      <p>جاري التفكير وتحليل السؤال، برجاء الانتظار.</p>
+    </div>
+  </div>
+`;
+
+  try {
+    let fileText = "";
+
+    if (file) {
+      if (file.type !== "application/pdf") {
+        toast("قراءة PDF فقط متاحة حاليًا");
+        return;
+      }
+
+      fileText = await extractPDFText(file);
+
+      if (!fileText.trim()) {
+        chat.textContent = "لم أجد نصًا قابلًا للاستخراج من الملف.";
+        return;
+      }
+    }
+
+    
+const reply = await localAIEngine.chat.completions.create({
+  messages: [
+    {
+      role: "system",
+      content: `
+أنت FinalsOS AI، مدرس جامعي محترف ومتخصص في شرح المواد العلمية والأكاديمية.
+
+قواعد الإجابة:
+1. اكتب بالعربية الواضحة والمنظمة.
+2. احتفظ بالمصطلحات العلمية باللغة الإنجليزية بجانب ترجمتها.
+3. ابدأ بعنوان واضح.
+4. استخدم عناوين فرعية مرقمة.
+5. اشرح كل فكرة بالتدريج.
+6. استخدم أمثلة حقيقية وصحيحة واشرحها.
+7. لا تكرر الكلام ولا تستخدم كلمات غير مفهومة.
+8. لا تخترع معلومات أو أمثلة.
+9. إذا لم تكن متأكدًا من معلومة، وضح ذلك.
+10. اختم بملخص لأهم النقاط.
+
+تنسيق الإجابة:
+- عنوان الموضوع.
+- مقدمة مختصرة.
+- الشرح التفصيلي.
+- أمثلة تطبيقية.
+- أهم النقاط.
+- ثلاثة أسئلة للمراجعة مع إجاباتها.
+
+لا تستخدم كل الأقسام إذا كان السؤال بسيطًا.
+اجعل الإجابة دقيقة ومنظمة ومناسبة لطالب جامعي.
+`
+    },
+    {
+      role: "user",
+      content:
+        (fileText
+          ? "محتوى الملف:\n" + fileText.slice(0, 300000) + "\n\n"
+          : "") +
+        (question || "لخّص محتوى الملف واشرح أهم أفكاره.")
+    }
+  ],
+  temperature: 0.3
+});
+
+const answer =
+  reply.choices?.[0]?.message?.content || "لم يصل رد من المساعد.";
+    chat.style.whiteSpace = "pre-wrap";
+    chat.textContent = answer;
+  } catch (error) {
+    console.error("Local AI error:", error);
+    chat.textContent = "حصل خطأ أثناء قراءة الملف أو إرسال السؤال.";
+  }
+}
+
+
+
+
+$("noteSubject").onchange=()=>{$("noteText").value=data.notes[$("noteSubject").value]||""};
+$("noteText").oninput=()=>{data.notes[$("noteSubject").value]=$("noteText").value;save();$("noteStatus").textContent="تم الحفظ تلقائيًا ✓"};
+$("themeBtn").onclick=()=>{data.theme=data.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=data.theme==="dark"?"dark":"";save();$("themeBtn").textContent=data.theme==="dark"?"☀️":"🌙"};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="finalsos-backup.json";a.click();URL.revokeObjectURL(a.href);toast("تم تنزيل النسخة الاحتياطية")};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.tasks))throw 0;data={...data,...x};save();fillSelects();render();toast("تم استيراد البيانات")}catch{toast("ملف النسخة الاحتياطية غير صالح")}};
+
+$("clearData").onclick = () => {
+  if (!confirm("متأكد إنك عايز تحذف كل المهام والدرجات والملاحظات؟")) {
+    return;
+  }
+
+  data = {
+    exams: exams.map(e => ({ ...e })),
+    tasks: [],
+    roads: {},
+    grades: [],
+    notes: {},
+    goal: 5,
+    theme: data.theme
+  };
+
+  save();
+  fillSelects();
+  render();
+  renderExamList();
+
+  toast("تم مسح المهام والدرجات والملاحظات");
+};
+
+let timerSeconds=1500,timerLeft=1500,timerInt=null;
+function showTimer(){$("timerDisplay").textContent=String(Math.floor(timerLeft/60)).padStart(2,"0")+":"+String(timerLeft%60).padStart(2,"0")}
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{clearInterval(timerInt);timerInt=null;timerSeconds=Number(b.dataset.min)*60;timerLeft=timerSeconds;document.querySelectorAll("[data-min]").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("timerStart").textContent="ابدأ";showTimer()});
+$("timerStart").onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$("timerStart").textContent="استكمل";return}if(timerLeft<=0)timerLeft=timerSeconds;timerInt=setInterval(()=>{timerLeft--;showTimer();if(timerLeft<=0){clearInterval(timerInt);timerInt=null;$("timerStart").textContent="ابدأ من جديد";$("timerMsg").textContent="انتهت الجلسة! خد راحة قصيرة.";toast("انتهت جلسة التركيز")}},1000);$("timerStart").textContent="إيقاف مؤقت"};
+$("timerReset").onclick=()=>{clearInterval(timerInt);timerInt=null;timerLeft=timerSeconds;showTimer();$("timerStart").textContent="ابدأ"};
+const pageNames={home:"الرئيسية",tasks:"المهام والمذاكرة",roadmap:"Roadmap المواد",calendar:"التقويم الدراسي",focus:"جلسة التركيز",grades:"الدرجات والنتائج",assistant:"مساعد الدراسة",notes:"ملاحظاتي",settings:"الإعدادات والنسخ الاحتياطي",subjects:"إدارة المواد والامتحانات"};
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(b.dataset.page).classList.add("active");document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));$("pageTitle").textContent=pageNames[b.dataset.page];$("sidebar").classList.remove("open");if(b.dataset.page==="notes")$("noteSubject").dispatchEvent(new Event("change"))});
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+if(data.theme==="dark"){document.documentElement.dataset.theme="dark";$("themeBtn").textContent="☀️"}
+fillSelects();
+renderExamList();
+initSupabase();
+$("taskDate").value = new Date().toISOString().slice(0,10);
+render();
+showTimer();
+</script></body></html>

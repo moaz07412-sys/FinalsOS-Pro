@@ -1,0 +1,23 @@
+
+{
+  "id": "/",
+  "name": "FinalsOS - منصة تنظيم الدراسة",
+  "short_name": "FinalsOS",
+  "description": "منصتك الذكية لتنظيم الدراسة والمهام والامتحانات",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10133D",
+  "theme_color": "#10133D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

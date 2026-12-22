@@ -45,10 +45,12 @@
   overflow-wrap:anywhere;
 }
 
-.daycell b{
-  display:block;
-  margin-bottom:8px;
-  font-size:14px;
+.daycell .day-number {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .daycell small{
@@ -1178,9 +1180,12 @@ function renderCalendar() {
       getCalendarDateKey(today) === key;
 
     cells += `
-      <div class="daycell"
-        data-date="${key}"
-        style="${isToday ? "background:#2563eb;color:#ffffff;border:2px solid #1d4ed8;box-shadow:0 0 0 2px #93c5fd;" : ""}${isSelected && !isToday ? "border:2px solid var(--brand);" : ""}">
+  <div class="daycell"
+    data-date="${key}"
+    style="${isToday ? "background:#2563eb;color:#ffffff;border:2px solid #1d4ed8;box-shadow:0 0 0 2px #93c5fd;" : ""}${isSelected && !isToday ? "border:2px solid var(--brand);" : ""}">
+
+    <b class="day-number">${day}</b>
+
         ${exam ? `<small style="${isToday ? "color:#ffffff" : ""}">🎓 ${esc(exam.name)}</small>` : ""}
 
         ${tasks.slice(0, 2).map(t =>

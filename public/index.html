@@ -364,8 +364,6 @@
     <p class="muted">اربط حسابك لمزامنة بياناتك بين أجهزتك.</p>
 
     <div class="formgrid">
-      <input class="field wide" id="sbUrl" type="url" placeholder="رابط مشروع Supabase">
-      <input class="field wide" id="sbKey" type="password" placeholder="المفتاح العام Publishable / anon">
       <input class="field" id="authEmail" type="email" placeholder="البريد الإلكتروني">
       <input class="field" id="authPassword" type="password" placeholder="كلمة المرور">
     </div>
@@ -381,8 +379,7 @@
       لم يتم ربط حساب سحابي بعد.
     </div>
 
-    <p class="muted">استخدم المفتاح العام فقط، ولا تضع Service Role Key في الموقع.</p>
-  </div>
+  
 
 
 
@@ -484,9 +481,14 @@ const fmt = s => dObj(s).toLocaleDateString("ar-EG", {
   year: "numeric"
 });
 
+
+const SUPABASE_URL = "https://kpzelqvpkoighasgcksk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-Ptu9rv7C4gKkXjGMWNAXA_set1gmlS";
+
 let sbClient = null;
 let sbUser = null;
 let cloudTimer = null;
+
 
 const save = () => {
   localStorage.setItem(storageKey(), JSON.stringify(data));
@@ -544,70 +546,63 @@ function resetUserData() {
   renderExamList();
 }
 
+
 function initSupabase() {
-  const url = localStorage.getItem("finalsos_sb_url") || "";
-  const key = localStorage.getItem("finalsos_sb_key") || "";
+  if (!window.supabase) {
+    $("cloudStatus").textContent =
+      "مكتبة Supabase غير محملة.";
+    return;
+  }
 
-  $("sbUrl").value = url;
-  $("sbKey").value = key;
-
-  if (!url || !key || !window.supabase) return;
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    $("cloudStatus").textContent =
+      "إعدادات Supabase غير مكتملة.";
+    return;
+  }
 
   try {
-    sbClient = window.supabase.createClient(url, key);
+    sbClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    sbClient.auth.getSession().then(async ({ data: d, error }) => {
+    sbClient.auth.getSession().then(async ({ data, error }) => {
       if (error) {
         $("cloudStatus").textContent = error.message;
         return;
       }
 
-      if (d.session) {
-        sbUser = d.session.user;
-        $("cloudStatus").textContent = "تم تسجيل الدخول: " + sbUser.email;
+      if (data.session) {
+        sbUser = data.session.user;
+        $("cloudStatus").textContent =
+          "تم تسجيل الدخول: " + sbUser.email;
         await loadCloud();
+      } else {
+        $("cloudStatus").textContent =
+          "الموقع جاهز. يمكنك إنشاء حساب أو تسجيل الدخول.";
       }
     });
-  } catch (e) {
-    $("cloudStatus").textContent = "إعدادات Supabase غير صحيحة.";
+  } catch (error) {
+    $("cloudStatus").textContent =
+      "تعذر تشغيل Supabase: " + error.message;
   }
 }
 
 
+
+
 async function connectSupabase() {
-  const url = $("sbUrl").value.trim().replace(/\/+$/, "");
-  const key = $("sbKey").value.trim();
-
-  if (!url || !key) {
-    $("cloudStatus").textContent = "أدخل رابط المشروع والمفتاح العام.";
-    return false;
+  if (!sbClient) {
+    initSupabase();
   }
 
-  if (!url.startsWith("https://") ||
-      !key.startsWith("sb_publishable_")) {
+  if (!sbClient) {
     $("cloudStatus").textContent =
-      "تأكد من رابط المشروع والمفتاح العام Publishable.";
+      "تعذر تشغيل الاتصال بـ Supabase.";
     return false;
   }
 
-  if (!window.supabase) {
-    $("cloudStatus").textContent =
-      "مكتبة Supabase غير محملة.";
-    return false;
-  }
-
-  try {
-    localStorage.setItem("finalsos_sb_url", url);
-    localStorage.setItem("finalsos_sb_key", key);
-
-    sbClient = window.supabase.createClient(url, key);
-
-    return true;
-  } catch (error) {
-    $("cloudStatus").textContent =
-      "تعذر الاتصال: " + error.message;
-    return false;
-  }
+  return true;
 }
 
 
